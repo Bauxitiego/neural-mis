@@ -55,8 +55,10 @@ python3.12 -m venv .venv && ./.venv/bin/pip install -r requirements.txt
 ./.venv/bin/python scripts/eval_gate1_qoblib.py --checkpoint checkpoints/gcn.pt
 ```
 
-Trained model also published on Hugging Face:
-[Bauxitiego/neural-mis](https://huggingface.co/Bauxitiego/neural-mis).
+Trained model and training dataset also published on Hugging Face:
+[Bauxitiego/neural-mis](https://huggingface.co/Bauxitiego/neural-mis) (model) and
+[Bauxitiego/neural-mis-training-graphs](https://huggingface.co/datasets/Bauxitiego/neural-mis-training-graphs)
+(dataset).
 
 Use `--device mps` at your own risk — it stalled twice in this project's own training
 runs (uninterruptible-sleep hang partway through, no crash, no error, just stopped

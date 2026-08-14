@@ -13,3 +13,8 @@ data/qoblib-07-independentset/solutions/
 # Synthetic training corpora are regenerable via scripts/generate_training_data.py
 data/synthetic_train/
 data/synthetic_train_v2/
+
+# Published artifacts themselves (model weights, dataset parquet) live on the Hub,
+# not in git history -- their README/config/card files are still tracked
+hf_model/*.pt
+hf_dataset/*.parquet
