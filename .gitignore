@@ -1,0 +1,15 @@
+*.pyc
+.DS_Store
+.venv/
+__pycache__/
+checkpoints/
+runs/
+
+# QOBLIB instances/solutions are re-fetchable via scripts/fetch_qoblib_data.sh
+# (pinned to the commit in PROVENANCE.md), no need to carry 87MB in git history
+data/qoblib-07-independentset/instances/
+data/qoblib-07-independentset/solutions/
+
+# Synthetic training corpora are regenerable via scripts/generate_training_data.py
+data/synthetic_train/
+data/synthetic_train_v2/
