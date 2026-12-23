@@ -1,48 +1,59 @@
 # Neural Maximum Independent Set
 
-A graph convolutional network trained entirely on free synthetic data, evaluated
-against [QOBLIB](https://github.com/ZIB-AOPT/QOBLIB)'s Maximum Independent Set
-benchmark — 50 real graphs, 38 with proven-optimal solutions, 12 with documented
-best-known values. QOBLIB was built by IBM Quantum, ZIB, and Purdue to benchmark
-quantum optimization methods; this uses classical deep learning on the same problem
-instead. See [`SPEC.md`](SPEC.md) for the full honest-novelty statement, gates, and
-design decisions, and [`notes/`](notes/) for the actual results and two negative
-findings along the way.
+Given a graph, the Maximum Independent Set problem consists in finding the largest group of nodes
+where no two nodes are connected. In this project a graph convolutional network (GCN) was trained
+to build these sets, and it was compared with a classical greedy algorithm. The evaluation uses the
+50 Maximum Independent Set graphs of [QOBLIB](https://github.com/ZIB-AOPT/QOBLIB), a benchmark for
+quantum optimisation methods made by IBM Quantum, ZIB and Purdue. The optimal solution is known for
+38 of the graphs. For the other 12, the best known value is used.
 
-## Result, stated plainly
+## Results
 
-**Beats a classical greedy baseline on 23 of 50 instances, ties on 22, loses on 5** —
-concentrated, not evenly spread. Wins are real and land where the baseline was weakest
-(`frb`/BHOSLIB: 5 wins, 0 losses; `C`-family: 3/3 wins). One family, `keller`, fails
-badly (an 0.29-0.36 drop in solution quality) despite two independent, documented
-attempts to fix it. See [`notes/GATE1.md`](notes/GATE1.md) for the full per-family
-breakdown and [`notes/KELLER_FIX_ATTEMPT.md`](notes/KELLER_FIX_ATTEMPT.md) for what was
-tried and ruled out.
+The GCN found a larger set than the greedy algorithm on 21 of the 50 graphs, the same size on 25
+and a smaller one on 4. The table shows the mean size of the set divided by the best known size,
+for the families with the largest differences.
 
-This is not "the GCN beats greedy." That framing is true on the pooled number and false
-in spirit. The honest claim is narrower and more specific, and the per-family reporting
-throughout this repo is built to keep it that way rather than average it into one
-misleading headline.
+| Family | Graphs | Greedy | GCN | Wins / ties / losses |
+|---|---|---|---|---|
+| frb (BHOSLIB) | 5 | 0.817 | 0.872 | 4 / 1 / 0 |
+| C (DIMACS) | 3 | 0.867 | 0.933 | 3 / 0 / 0 |
+| R (random) | 2 | 0.910 | 0.958 | 2 / 0 / 0 |
+| brock | 6 | 0.865 | 0.861 | 1 / 4 / 1 |
+| hamming | 3 | 0.967 | 0.933 | 0 / 2 / 1 |
+| keller | 2 | 0.907 | 0.581 | 0 / 0 / 2 |
 
-## What this proves, and what it doesn't
+The improvement is larger in the families where the greedy algorithm was further from the best
+known value. On the two keller graphs the GCN is much worse. In order to correct this, the network
+was trained again with small-world graphs added to the training data. The result on the keller
+graphs did not change, and the total was 23 wins, 22 ties and 5 losses. The first model is the one
+reported here. See [`notes/GATE1.md`](notes/GATE1.md) and
+[`notes/KELLER_FIX_ATTEMPT.md`](notes/KELLER_FIX_ATTEMPT.md).
 
-GNN-guided construction heuristics for Maximum Independent Set are established
-technique, most directly from Li, Chen & Koltun (2018), "Combinatorial Optimization
-with Graph Convolutional Networks and Guided Tree Search." This isn't a new method.
-What's here: an honest, reproducible evaluation on a specific, credible, quantum-
-optimization-relevant benchmark, with training data generated for free and never
-touching the evaluation set, validated against QOBLIB's own exact ground truth rather
-than a literature comparison that turned out not to apply (see `SPEC.md`'s correction
-note — an earlier draft of this spec claimed a shared-instance comparison with the Li et
-al. paper that didn't hold up once actually checked against the source).
+## Method
 
-## Reproduce it
+The network was trained with 500 synthetic random graphs. The labels were obtained with a randomised
+greedy algorithm followed by local search. No QOBLIB graph was used for training.
+
+At first, the nodes were ordered once with the output of the network and the set was built in that
+order. On 50 synthetic test graphs this was worse than the greedy algorithm in 36 cases. After that,
+the network was run again on the remaining graph each time a node was selected. With the same trained
+model, the result on those graphs was 29 wins, 17 ties and 4 losses.
+
+The use of a GCN for this problem was proposed by Li, Chen and Koltun (2018). This repository does
+not propose a new method. An earlier version of [`SPEC.md`](SPEC.md) said that their paper used some
+of the same graphs as QOBLIB. That is incorrect, and the correction is in the file.
+
+## Limitations
+
+Several families have only two or three graphs. The reason for the keller result is still not known.
+
+## How to run it
 
 ```bash
 python3.12 -m venv .venv && ./.venv/bin/pip install -r requirements.txt
 
 ./scripts/fetch_qoblib_data.sh              # pinned QOBLIB instances, ~87MB
-./.venv/bin/python scripts/verify_data.py   # Gate 0: data integrity
+./.venv/bin/python scripts/verify_data.py   # check the data
 
 ./.venv/bin/python scripts/run_baseline.py  # classical greedy baseline, all 50 instances
 
@@ -55,27 +66,22 @@ python3.12 -m venv .venv && ./.venv/bin/pip install -r requirements.txt
 ./.venv/bin/python scripts/eval_gate1_qoblib.py --checkpoint checkpoints/gcn.pt
 ```
 
-Trained model and training dataset also published on Hugging Face:
-[Bauxitiego/neural-mis](https://huggingface.co/Bauxitiego/neural-mis) (model) and
-[Bauxitiego/neural-mis-training-graphs](https://huggingface.co/datasets/Bauxitiego/neural-mis-training-graphs)
-(dataset).
+Training on an Apple GPU (`--device mps`) stopped without an error in two attempts. The CPU is slower
+but it completed the training. More details are in `notes/GATE2.md`.
 
-Use `--device mps` at your own risk — it stalled twice in this project's own training
-runs (uninterruptible-sleep hang partway through, no crash, no error, just stopped
-making progress); see `notes/GATE2.md`. CPU training is slower per epoch but reliable.
+## Repository
 
-## Repo layout
+| Folder | Content |
+|---|---|
+| `src/` | Data loader, greedy algorithm, labels, synthetic graphs, network and decoding |
+| `scripts/` | One script for each step |
+| `notes/` | Results of each experiment |
 
-- `SPEC.md` — the spec, written before any model, including its own correction note
-- `src/` — DIMACS loader, classical baseline, local-search labeling, synthetic graph
-  generation, GCN model, decoding (both the static version that failed Gate 2 and the
-  iterative one that fixed it, kept side by side rather than deleting the failure)
-- `scripts/` — one script per pipeline stage, each independently re-runnable
-- `notes/` — dated, append-only findings: `GATE0.md` through `GATE2.md`,
-  `BASELINE.md`, `KELLER_FIX_ATTEMPT.md`
+The [model](https://huggingface.co/Bauxitiego/neural-mis) and the
+[training graphs](https://huggingface.co/datasets/Bauxitiego/neural-mis-training-graphs) are on
+Hugging Face.
 
 ## License
 
-Code: Apache 2.0. QOBLIB instance data: CC BY 4.0 (see
-`data/qoblib-07-independentset/PROVENANCE.md` for attribution and the pinned source
-commit).
+The code is under Apache 2.0. The QOBLIB graphs are under CC BY 4.0, and their source is described in
+`data/qoblib-07-independentset/PROVENANCE.md`.
