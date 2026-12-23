@@ -1,11 +1,10 @@
-"""Gate 2: does the GCN beat greedy on held-out graphs from its OWN training
-distribution? If not, there's no reason to expect it to work on QOBLIB's harder,
-differently-structured instances, and Gate 1 numbers there wouldn't mean anything.
+"""Compare the GCN with the greedy algorithm on synthetic graphs that were not used for
+training.
 
-Uses fresh synthetic graphs, not the training corpus and not QOBLIB, generated with a
-different seed so there's no leakage either direction.
+The graphs have the same distribution as the training data and are generated with a
+different seed.
 
-Run:  .venv/bin/python scripts/eval_gate2_synthetic.py --checkpoint checkpoints/gcn.pt
+Run:  .venv/bin/python scripts/eval_synthetic.py --checkpoint checkpoints/gcn.pt
 """
 
 import argparse
@@ -22,7 +21,7 @@ from gcn_infer import iterative_decode, predict_and_decode
 from model import MISNet
 from synthetic import sample_er_graph
 
-HELD_OUT_SEED = 999999999  # distinct from training data's seed (20260814)
+HELD_OUT_SEED = 999999999  # different from the seed of the training data (20260814)
 
 
 def main():
@@ -68,12 +67,9 @@ def main():
     print(f"wins {wins}, ties {ties}, losses {losses}")
 
     if wins > losses and mean_gcn > mean_greedy * 1.02:
-        print("\nGATE 2: PASS. GCN beats greedy by a real margin on its own "
-              "training distribution.")
+        print("\nThe mean set of the GCN is more than 2% larger than the one of greedy.")
     else:
-        print("\nGATE 2: FAIL. No meaningful margin over greedy even on graphs from "
-              "the training distribution -- do not trust any QOBLIB result until "
-              "this is fixed.")
+        print("\nThe GCN does not give a clear improvement over greedy.")
 
 
 if __name__ == "__main__":

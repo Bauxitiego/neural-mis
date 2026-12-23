@@ -1,10 +1,8 @@
-"""GCN: per-node probability of membership in a good independent set.
+"""GCN that gives, for each node, the probability of belonging to a large independent set.
 
-Residual connections between graph-conv layers, since a plain deep GCN over-smooths
-(every node's representation converges to the graph average past a handful of layers).
-Depth matters here more than in most GNN tasks: MIS membership depends on structure
-several hops away (a node's independence depends on its neighbours, which depend on
-theirs), so this is deeper than a typical node-classification GCN.
+The layers have residual connections. Without them, the representations of the nodes become
+very similar after several layers. Several layers are needed because the solution depends on
+nodes at a distance of more than one edge.
 """
 
 import torch

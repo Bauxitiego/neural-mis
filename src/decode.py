@@ -1,8 +1,7 @@
-"""Turn per-node probabilities into a valid independent set.
+"""Build an independent set from the probabilities of the nodes.
 
-One-shot greedy: sort all nodes by predicted probability, walk the list, add a node if
-none of its neighbours are already chosen. No re-inference on the shrinking graph (that
-variant is guided tree search, a possible extension, not this one).
+The nodes are ordered once by probability, and each one is added if none of its neighbours
+is in the set. The network is not evaluated again.
 """
 
 import networkx as nx

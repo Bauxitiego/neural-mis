@@ -1,7 +1,6 @@
-"""Run a trained GCN on a networkx graph and decode to a valid independent set.
+"""Apply a trained GCN to a networkx graph and build an independent set.
 
-Shared by the QOBLIB evaluation (Gate 1) and the held-out synthetic evaluation (Gate 2)
-so both use the identical inference and decoding path.
+Used by eval_qoblib.py and eval_synthetic.py.
 """
 
 import numpy as np
@@ -27,9 +26,10 @@ def graph_to_features(g):
 
 
 def predict_and_decode(model, g, device="cpu"):
-    """Static, one-shot: rank once from the original graph, construct greedily against
-    that fixed ranking. Tried in Gate 2 and failed (notes/03-synthetic-evaluation.md) -- kept for the
-    record and as the thing iterative_decode fixes, not as the recommended path."""
+    """Evaluate the network once and select the nodes in the order of their probabilities.
+    This was worse than the greedy algorithm (notes/03-synthetic-evaluation.md) and is kept
+    for comparison.
+    """
     model.eval()
     nodes, x, edge_index = graph_to_features(g)
     with torch.no_grad():
@@ -39,8 +39,7 @@ def predict_and_decode(model, g, device="cpu"):
 
 
 def iterative_decode(model, g, device="cpu"):
-    """Re-run inference on the residual graph after every pick, so the ranking adapts
-    as construction proceeds -- the fix for what predict_and_decode got wrong."""
+    """Evaluate the network again on the remaining graph after each selected node."""
     model.eval()
     remaining = g.copy()
     chosen = set()

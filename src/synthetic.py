@@ -1,10 +1,8 @@
-"""Synthetic training graph generation: Erdos-Renyi graphs spanning QOBLIB's evaluation
-size/density range, each labelled via labeling.best_of_restarts.
+"""Generation of the synthetic training graphs.
 
-QOBLIB instances range 17 to 4,000 nodes; density from sparse (farm, ~0.14) to dense
-(C4000-5, ~0.5). Training graphs are drawn across that range so the GCN sees a spread,
-not one fixed size — SPEC.md's Gate 2 checks whether this transfers to QOBLIB's harder,
-differently-structured families at all.
+The QOBLIB graphs have between 17 and 4,000 nodes, with densities from about 0.14 (farm) to
+0.5 (C4000-5). The training graphs cover a similar range. The labels come from
+labeling.best_of_restarts.
 """
 
 import networkx as nx
@@ -24,10 +22,8 @@ def sample_er_graph(rng):
 
 
 def sample_small_world_graph(rng):
-    """Watts-Strogatz: unlike ER, this has real excess clustering by construction
-    (starts from a ring lattice, randomly rewires a fraction of edges), added because
-    Gate 1 found the pure-ER-trained model fails on keller instances, which have
-    meaningfully higher clustering than an ER graph at the same density (notes/05-keller-graphs.md).
+    """Watts-Strogatz graph. These graphs have more clustering than Erdos-Renyi graphs. They
+    were added to study the results on the keller graphs (notes/05-keller-graphs.md).
     """
     n = int(np.exp(rng.uniform(np.log(N_RANGE[0]), np.log(N_RANGE[1]))))
     # k must be even and < n for networkx's watts_strogatz_graph
@@ -41,8 +37,7 @@ def sample_small_world_graph(rng):
 
 
 def sample_training_graph(rng, ws_fraction=0.3):
-    """Mix of ER and small-world graphs. ws_fraction controls how much of the
-    diversified corpus is small-world versus plain ER."""
+    """Erdos-Renyi or Watts-Strogatz graph. ws_fraction is the proportion of the second type."""
     if rng.uniform() < ws_fraction:
         return sample_small_world_graph(rng)
     return sample_er_graph(rng)

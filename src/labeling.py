@@ -1,13 +1,9 @@
-"""Label generator for synthetic training graphs: randomized greedy plus (1,2)-exchange
-local search, multiple restarts.
+"""Labels for the synthetic training graphs: randomised greedy algorithm followed by a
+(1,2)-exchange local search, with several restarts.
 
-Plain min-degree greedy (baseline.py) is deterministic and already shown to be weak on
-exactly the hard families (see notes/02-greedy-baseline.md). Training the GCN against that would
-teach it to imitate a weak heuristic. This module is stronger and randomized, so
-multiple restarts also give a soft per-node "how often did a good solution include
-this node" signal, closer in spirit to Li, Chen & Koltun (2018)'s approach of deriving
-supervision from several near-optimal solutions per graph rather than one arbitrary
-optimum among many symmetric ties.
+The deterministic greedy algorithm (baseline.py) has low results on several families, so it
+is not used to generate the labels. With several restarts, the label of a node is the
+fraction of good solutions that contain it, similar to Li, Chen and Koltun (2018).
 """
 
 import networkx as nx
@@ -15,9 +11,9 @@ import numpy as np
 
 
 def randomized_greedy_mis(g, rng):
-    """Like baseline.greedy_mis, but breaks ties randomly among low-degree candidates
-    instead of always taking the first minimum, so repeated calls explore different
-    solutions."""
+    """Greedy algorithm that selects at random between nodes with a low degree, so each call
+    can give a different solution.
+    """
     remaining = g.copy()
     result = set()
     while remaining.number_of_nodes() > 0:
@@ -47,7 +43,7 @@ def local_search_12_exchange(g, indep_set, rng, max_passes=20):
             blocked = set()
             for u in others:
                 blocked.update(g.neighbors(u))
-            # candidates: v's neighbours, free once v is removed, not blocked by anyone else
+            # neighbours of v that are free after v is removed
             free_neighbors = [u for u in g.neighbors(v) if u not in blocked and u not in others]
             for i in range(len(free_neighbors)):
                 for j in range(i + 1, len(free_neighbors)):
@@ -68,10 +64,10 @@ def local_search_12_exchange(g, indep_set, rng, max_passes=20):
 
 
 def best_of_restarts(g, n_restarts, rng):
-    """Run randomized greedy + local search n_restarts times. Returns the best
-    independent set found and a per-node array of how often each node appeared in a
-    solution within one node of the best size found (a soft "is this node usually
-    part of a good solution" signal for training)."""
+    """Run the greedy algorithm and the local search n_restarts times. Returns the best set
+    and, for each node, the fraction of solutions that contain it. Only the solutions with
+    at most one node less than the best one are counted.
+    """
     solutions = []
     for _ in range(n_restarts):
         s = randomized_greedy_mis(g, rng)

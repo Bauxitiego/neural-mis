@@ -1,8 +1,7 @@
-"""Classical, no-ML baseline: min-degree greedy construction.
+"""Greedy algorithm for the Maximum Independent Set problem.
 
-Repeatedly pick the remaining node with smallest degree, add it to the independent set,
-remove it and its neighbours, repeat. Cheap, deterministic, no training — the floor any
-learned model has to clear to be worth reporting.
+The node with the lowest degree is added to the set, the node and its neighbours are
+removed, and the process is repeated.
 """
 
 import time
@@ -11,12 +10,10 @@ import networkx as nx
 
 
 def greedy_mis(g):
-    """Min-degree greedy independent set. Returns (set of nodes, elapsed seconds).
+    """Returns (set of nodes, time in seconds).
 
-    Each outer step removes the chosen node and all its neighbours, so the number of
-    steps equals the size of the resulting set, not the graph's node count — on the
-    dense instances (e.g. C4000-5) that keeps this fast despite the O(n) min-degree
-    scan per step, since a handful of steps clear the whole graph.
+    There is one step for each node of the resulting set. On dense graphs, such as C4000-5,
+    the number of steps is small.
     """
     t0 = time.perf_counter()
     remaining = g.copy()

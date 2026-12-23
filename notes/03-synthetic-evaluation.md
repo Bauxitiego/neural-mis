@@ -1,6 +1,6 @@
 # Evaluation on synthetic graphs
 
-14 August 2026. Scripts: `scripts/train_gcn.py`, `scripts/eval_gate2_synthetic.py`
+14 August 2026. Scripts: `scripts/train_gcn.py`, `scripts/eval_synthetic.py`
 
 Before using the QOBLIB graphs, the network was compared with the greedy algorithm on 50 synthetic graphs that were not used for training or
 validation.

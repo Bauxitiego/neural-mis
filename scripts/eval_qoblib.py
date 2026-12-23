@@ -1,7 +1,6 @@
-"""Gate 1: does the trained GCN beat classical greedy on QOBLIB, measured against exact
-ground truth?
+"""Compare the GCN with the greedy algorithm on the 50 QOBLIB graphs.
 
-Run:  .venv/bin/python scripts/eval_gate1_qoblib.py --checkpoint checkpoints/gcn.pt
+Run:  .venv/bin/python scripts/eval_qoblib.py --checkpoint checkpoints/gcn.pt
 """
 
 import argparse
@@ -82,11 +81,10 @@ def main():
           f"out of {len(rows)} instances")
 
     if total_wins > total_losses and total_wins >= len(rows) * 0.4:
-        print("\nGATE 1: PASS (directionally) -- GCN beats greedy more often than it "
-              "loses, on a real fraction of instances. See per-family table for where.")
+        print("\nThe GCN gives a larger set than greedy on at least 40% of the graphs, "
+              "with more wins than losses.")
     else:
-        print("\nGATE 1: does not clearly beat greedy. Not a pass -- see per-family "
-              "table to find out where and why before iterating.")
+        print("\nThe GCN does not give a clear improvement over greedy.")
 
 
 if __name__ == "__main__":

@@ -62,8 +62,8 @@ python3.12 -m venv .venv && ./.venv/bin/pip install -r requirements.txt
 ./.venv/bin/python scripts/train_gcn.py --epochs 80 --device cpu \
     --hidden-dim 32 --n-layers 4 --out checkpoints/gcn.pt
 
-./.venv/bin/python scripts/eval_gate2_synthetic.py --checkpoint checkpoints/gcn.pt
-./.venv/bin/python scripts/eval_gate1_qoblib.py --checkpoint checkpoints/gcn.pt
+./.venv/bin/python scripts/eval_synthetic.py --checkpoint checkpoints/gcn.pt
+./.venv/bin/python scripts/eval_qoblib.py --checkpoint checkpoints/gcn.pt
 ```
 
 Training on an Apple GPU (`--device mps`) stopped without an error in two attempts. The CPU is slower

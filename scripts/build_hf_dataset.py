@@ -1,11 +1,9 @@
-"""Convert the synthetic training corpus (data/synthetic_train/*.npz) into the
-parquet format published to the Hub, matching this account's other dataset (see
-Bauxitiego/surface-code-syndromes).
+"""Convert the synthetic training graphs (data/synthetic_train/*.npz) into parquet files for
+the Hugging Face Hub.
 
-Split is a simple, explicit index split (first 450 = train, last 50 = validation), not
-a reconstruction of the exact random subset PyTorch's random_split picked during actual
-training (which used a from-seed shuffle internally) -- documented as such in the
-dataset card rather than implying false precision.
+The first 450 graphs are the training split and the last 50 are the validation split. The
+model was trained with a random division of the same graphs, which is different from this
+one.
 
 Run:  .venv/bin/python scripts/build_hf_dataset.py
 """

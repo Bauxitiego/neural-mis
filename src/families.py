@@ -1,8 +1,5 @@
-"""Group QOBLIB instance names into graph families for aggregated reporting.
-
-Pooling all 50 instances into one number would hide exactly the distribution-shift
-question this project cares about (see SPEC.md), so every report groups by family
-first.
+"""Family of each QOBLIB graph. The results are given for each family, because the network
+can behave differently on graphs with another structure.
 """
 
 import re

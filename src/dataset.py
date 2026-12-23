@@ -1,11 +1,8 @@
-"""PyTorch Geometric dataset for the synthetic training corpus.
+"""PyTorch Geometric dataset for the synthetic training graphs.
 
-Node features are a constant bias plus normalised degree — informative enough for the
-GCN to at least recover degree-based greedy from layer zero, with the graph-conv layers
-providing the multi-hop structural signal greedy can't see. Training target is the soft
-label (fraction of near-best local-search restarts containing each node), not the single
-best solution: MIS has many symmetric optima, and supervising on one arbitrary tie-break
-would teach the network to be confidently wrong about the others.
+The features of each node are a constant and its normalised degree. The target is the
+fraction of good solutions that contain the node. A graph can have many solutions of the
+same size, and using only one of them as the label would penalise the others.
 """
 
 from pathlib import Path
@@ -35,7 +32,7 @@ class SyntheticMISDataset(Dataset):
         max_deg = max(degree.max(), 1.0)
         x = np.stack([np.ones(n, dtype=np.float32), degree / max_deg], axis=1)
 
-        # PyG expects both directions explicitly
+        # PyG needs both directions of each edge
         edge_index = np.concatenate([edges, edges[:, ::-1]], axis=0).T
         edge_index = torch.tensor(edge_index, dtype=torch.long)
 

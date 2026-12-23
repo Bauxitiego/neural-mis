@@ -1,10 +1,9 @@
-"""Milestone 3: generate the synthetic training corpus.
+"""Generate the synthetic training graphs.
 
-Checkpointed like the other projects: each graph is saved to its own file immediately,
-re-running with the same --out-dir only fills in what's missing.
+Each graph is saved in its own file. If the script is run again with the same --out-dir,
+only the missing graphs are generated.
 
-Run:  .venv/bin/python scripts/generate_training_data.py --n-graphs 500 --restarts 20 \
-          --out-dir data/synthetic_train
+Run:  .venv/bin/python scripts/generate_training_data.py --n-graphs 500 --restarts 20
 """
 
 import argparse

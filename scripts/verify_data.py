@@ -1,9 +1,8 @@
-"""Gate 0: does the downloaded QOBLIB data actually check out?
+"""Verify the QOBLIB data.
 
-For every instance, confirm: the graph parses to the declared (n, m), the provided
-solution is genuinely independent (no two chosen nodes share an edge), and the
-solution's size matches its own claimed objective value. Nothing downstream is worth
-building on data that doesn't pass this.
+For each graph, the script confirms that the number of nodes and edges is the declared one,
+that the provided solution is an independent set, and that its size is equal to the
+objective value.
 
 Run:  .venv/bin/python scripts/verify_data.py
 """
@@ -25,8 +24,8 @@ def main():
         nodes, claimed_size = load_solution(sol_path)
 
         indep = is_independent_set(g, nodes)
-        # not every .bst.sol has an "Objective value" comment; when absent, the size
-        # check is skipped rather than failed, since there's nothing to compare against
+        # some .bst.sol files do not give the objective value; in that case the size is not
+        # verified
         size_matches = claimed_size is None or len(nodes) == claimed_size
         ok = indep and size_matches
         all_ok &= ok
@@ -49,10 +48,9 @@ def main():
     print(f"size range: {min(r[1] for r in rows)} to {max(r[1] for r in rows)} nodes")
 
     if all_ok:
-        print("\nGATE 0: PASS. Every provided solution verifies as independent, "
-              "every size matches its claimed objective.")
+        print("\nAll the solutions are independent sets with the declared size.")
     else:
-        print("\nGATE 0: FAIL. See FAIL rows above.")
+        print("\nSome solutions are not correct. See the rows marked FAIL.")
         sys.exit(1)
 
 

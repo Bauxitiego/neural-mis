@@ -1,6 +1,6 @@
 # Evaluation on QOBLIB
 
-14 August 2026. Script: `scripts/eval_gate1_qoblib.py`
+14 August 2026. Script: `scripts/eval_qoblib.py`
 
 The GCN was evaluated on the 50 graphs of QOBLIB and compared with the greedy algorithm. The set is built by evaluating the network again after each
 selected node. The ratio is the size of the set divided by the best known size. None of these graphs was used for training.

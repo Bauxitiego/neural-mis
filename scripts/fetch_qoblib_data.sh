@@ -1,11 +1,10 @@
 #!/bin/bash
-# Re-fetch the QOBLIB Maximum Independent Set instances, pinned to the commit recorded
-# in data/qoblib-07-independentset/PROVENANCE.md. Not carried in git history (87MB);
-# this script is the reproducibility path instead.
+# Download the QOBLIB Maximum Independent Set graphs from the commit given in
+# data/qoblib-07-independentset/PROVENANCE.md. The files (87MB) are not in the repository.
 #
-# Requires: gh CLI, authenticated (gh auth login) or under GitHub's unauthenticated
-# rate limit. Uses raw.githubusercontent.com for the larger instance files, since
-# GitHub's Contents API silently truncates anything over ~1MB (see notes/01-data-check.md).
+# It needs the gh CLI. The larger files are downloaded from raw.githubusercontent.com,
+# because the Contents API of GitHub does not return files over about 1MB
+# (see notes/01-data-check.md).
 set -e
 
 SHA=f0d8095d71e8b22fb89b9803fbd62e4b31505c3e
@@ -32,4 +31,4 @@ for f in $(gh api "repos/ZIB-AOPT/QOBLIB/contents/07-independentset/solutions?re
 done
 echo "  $(ls | wc -l) solution files"
 
-echo "done. Run scripts/verify_data.py to confirm (Gate 0)."
+echo "done. Run scripts/verify_data.py to verify the files."

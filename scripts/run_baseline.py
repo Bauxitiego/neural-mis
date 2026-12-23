@@ -1,8 +1,7 @@
-"""Milestone 2: classical greedy baseline on all 50 QOBLIB instances.
+"""Apply the greedy algorithm to the 50 QOBLIB graphs.
 
-No ML. Reports approximation ratio (achieved / optimal-or-best-known) per instance and
-aggregated by graph family, never pooled into one number, per SPEC.md's evaluation
-section. This is the floor any learned model has to clear.
+The ratio is the size of the set divided by the best known size. It is given for each graph
+and for each family.
 
 Run:  .venv/bin/python scripts/run_baseline.py
 """
@@ -25,8 +24,8 @@ def main():
         g = load_graph(inst_path)
         sol_nodes, reference_size = load_solution(sol_path)
         if reference_size is None:
-            # no "Objective value" header on this .bst.sol; use the provided set's
-            # actual size (already confirmed valid in Gate 0) as the reference instead
+            # this .bst.sol file does not give the objective value; the size of the provided
+            # set is used (it is verified by verify_data.py)
             reference_size = len(sol_nodes)
 
         result, elapsed = greedy_mis(g)
@@ -57,7 +56,7 @@ def main():
 
     overall = [r["ratio"] for r in rows]
     print(f"\noverall mean ratio: {sum(overall)/len(overall):.3f} "
-          f"(pooled number, see per-family table above for the real picture)")
+          f"(all the graphs together)")
     print(f"total runtime: {sum(r['seconds'] for r in rows):.1f}s")
 
 
