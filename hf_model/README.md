@@ -24,13 +24,13 @@ Compared with a classical greedy algorithm, the model found a larger set on 21 g
 a smaller one on 4. The improvement is larger in the families where the greedy algorithm was further from the
 best known value. On the two keller graphs the result is much worse, with a decrease between 0.29 and 0.36 in
 the size of the set divided by the best known size. The reason is not known. The values for each family are in
-`notes/GATE1.md`.
+[`notes/GATE1.md`](https://github.com/Bauxitiego/neural-mis/blob/main/notes/GATE1.md).
 
 The use of this type of network for the problem was proposed by Li, Chen and Koltun (2018).
 
 ## Usage
 
-The file contains only the weights. The architecture is in `src/model.py`.
+The file contains only the weights. The architecture is in [`src/model.py`](https://github.com/Bauxitiego/neural-mis/blob/main/src/model.py).
 
 ```python
 import torch
@@ -53,5 +53,5 @@ each graph. The graphs are published in
 
 ## License
 
-Apache 2.0 (code and model weights). QOBLIB data used for evaluation is CC BY 4.0,
-attribution in the repo's `data/qoblib-07-independentset/PROVENANCE.md`.
+The code and the weights are under the Apache 2.0 license. The QOBLIB data used in the evaluation is under
+CC BY 4.0, and its attribution is in `data/qoblib-07-independentset/PROVENANCE.md` in the GitHub repository.
