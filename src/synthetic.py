@@ -27,7 +27,7 @@ def sample_small_world_graph(rng):
     """Watts-Strogatz: unlike ER, this has real excess clustering by construction
     (starts from a ring lattice, randomly rewires a fraction of edges), added because
     Gate 1 found the pure-ER-trained model fails on keller instances, which have
-    meaningfully higher clustering than an ER graph at the same density (notes/GATE1.md).
+    meaningfully higher clustering than an ER graph at the same density (notes/05-keller-graphs.md).
     """
     n = int(np.exp(rng.uniform(np.log(N_RANGE[0]), np.log(N_RANGE[1]))))
     # k must be even and < n for networkx's watts_strogatz_graph

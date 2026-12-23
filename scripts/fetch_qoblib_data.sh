@@ -5,7 +5,7 @@
 #
 # Requires: gh CLI, authenticated (gh auth login) or under GitHub's unauthenticated
 # rate limit. Uses raw.githubusercontent.com for the larger instance files, since
-# GitHub's Contents API silently truncates anything over ~1MB (see notes/GATE0.md).
+# GitHub's Contents API silently truncates anything over ~1MB (see notes/01-data-check.md).
 set -e
 
 SHA=f0d8095d71e8b22fb89b9803fbd62e4b31505c3e

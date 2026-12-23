@@ -2,7 +2,7 @@
 local search, multiple restarts.
 
 Plain min-degree greedy (baseline.py) is deterministic and already shown to be weak on
-exactly the hard families (see notes/BASELINE.md). Training the GCN against that would
+exactly the hard families (see notes/02-greedy-baseline.md). Training the GCN against that would
 teach it to imitate a weak heuristic. This module is stronger and randomized, so
 multiple restarts also give a soft per-node "how often did a good solution include
 this node" signal, closer in spirit to Li, Chen & Koltun (2018)'s approach of deriving

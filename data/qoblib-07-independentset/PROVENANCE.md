@@ -1,21 +1,15 @@
-Source: https://github.com/ZIB-AOPT/QOBLIB, problem class `07-independentset`.
-Pinned commit: `f0d8095d71e8b22fb89b9803fbd62e4b31505c3e`, fetched 2026-08-14.
-Data license: CC BY 4.0 (`LICENSE.data` in the source repo). Code (the `check/` tool, not
-copied here) is Apache 2.0.
+# Source of the data
 
-QOBLIB is built by the Quantum Optimization Working Group (IBM Quantum, ZIB, Purdue and
-others), initiated July 2023, to benchmark quantum optimization methods against instances
-"difficult for existing classical algorithms and can (mostly) be linked to
-practically-relevant applications."
+- Source: https://github.com/ZIB-AOPT/QOBLIB, problem class `07-independentset`
+- Commit: `f0d8095d71e8b22fb89b9803fbd62e4b31505c3e`, downloaded on 14 August 2026
+- License of the data: CC BY 4.0 (`LICENSE.data` in the source repository)
 
-Most named instances (`brock*`, `C500-9`, `C4000-5`, `keller4`, `keller6`, `hamming10-4`,
-`gen200_p0-9_44`, `p_hat1500-1`, `p_hat1500-3`) are DIMACS/BHOSLIB max-clique benchmark
-graphs, deliberately inverted by QOBLIB so independent-set results on them are directly
-comparable to the published max-clique literature on the same graphs (see the source repo's
-`instances/README.md`). This is what makes Li, Chen & Koltun (2018), "Combinatorial
-Optimization with Graph Convolutional Networks and Guided Tree Search," a usable validation
-target: their Table 2 reports results on this same instance family.
+QOBLIB was created by the Quantum Optimization Working Group, with members from IBM Quantum, ZIB, Purdue and other institutions. Its purpose is to compare
+quantum optimisation methods on problems that are difficult for classical algorithms.
 
-46 named instances (50 files each in instances/ and solutions/ including a README, now
-removed from the local copy). Most solutions are `.opt.sol` (proven optimal); a handful are
-`.bst.sol` (best known, not proven optimal) — see the filenames themselves for which.
+There are 50 graphs and 50 solutions. The solutions with the extension `.opt.sol` (38) are proven to be optimal, and the ones with `.bst.sol` (12) are the
+best known.
+
+Several graphs, such as `brock*`, `C500-9`, `C4000-5`, `keller4`, `keller6`, `hamming10-4`, `gen200_p0-9_44` and `p_hat1500-*`, come from the DIMACS and BHOSLIB
+benchmarks for the maximum clique problem. QOBLIB uses the complement of those graphs. An independent set in the complement is a clique in the original graph,
+so the results can be compared with the published ones for that problem.

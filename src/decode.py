@@ -2,7 +2,7 @@
 
 One-shot greedy: sort all nodes by predicted probability, walk the list, add a node if
 none of its neighbours are already chosen. No re-inference on the shrinking graph (that
-variant is the guided-tree-search extension, SPEC.md milestone 7, not this one).
+variant is guided tree search, a possible extension, not this one).
 """
 
 import networkx as nx

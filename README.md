@@ -26,8 +26,8 @@ The improvement is larger in the families where the greedy algorithm was further
 known value. On the two keller graphs the GCN is much worse. In order to correct this, the network
 was trained again with small-world graphs added to the training data. The result on the keller
 graphs did not change, and the total was 23 wins, 22 ties and 5 losses. The first model is the one
-reported here. See [`notes/GATE1.md`](notes/GATE1.md) and
-[`notes/KELLER_FIX_ATTEMPT.md`](notes/KELLER_FIX_ATTEMPT.md).
+reported here. See [`notes/04-qoblib-evaluation.md`](notes/04-qoblib-evaluation.md) and
+[`notes/05-keller-graphs.md`](notes/05-keller-graphs.md).
 
 ## Method
 
@@ -67,7 +67,7 @@ python3.12 -m venv .venv && ./.venv/bin/pip install -r requirements.txt
 ```
 
 Training on an Apple GPU (`--device mps`) stopped without an error in two attempts. The CPU is slower
-but it completed the training. More details are in `notes/GATE2.md`.
+but it completed the training. More details are in `notes/03-synthetic-evaluation.md`.
 
 ## Repository
 

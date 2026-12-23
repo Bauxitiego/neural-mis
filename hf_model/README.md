@@ -24,7 +24,7 @@ Compared with a classical greedy algorithm, the model found a larger set on 21 g
 a smaller one on 4. The improvement is larger in the families where the greedy algorithm was further from the
 best known value. On the two keller graphs the result is much worse, with a decrease between 0.29 and 0.36 in
 the size of the set divided by the best known size. The reason is not known. The values for each family are in
-[`notes/GATE1.md`](https://github.com/Bauxitiego/neural-mis/blob/main/notes/GATE1.md).
+[`notes/04-qoblib-evaluation.md`](https://github.com/Bauxitiego/neural-mis/blob/main/notes/04-qoblib-evaluation.md).
 
 The use of this type of network for the problem was proposed by Li, Chen and Koltun (2018).
 

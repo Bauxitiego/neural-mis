@@ -28,7 +28,7 @@ def graph_to_features(g):
 
 def predict_and_decode(model, g, device="cpu"):
     """Static, one-shot: rank once from the original graph, construct greedily against
-    that fixed ranking. Tried in Gate 2 and failed (notes/GATE2.md) -- kept for the
+    that fixed ranking. Tried in Gate 2 and failed (notes/03-synthetic-evaluation.md) -- kept for the
     record and as the thing iterative_decode fixes, not as the recommended path."""
     model.eval()
     nodes, x, edge_index = graph_to_features(g)
